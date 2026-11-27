@@ -442,6 +442,17 @@ window.LV_HOMEWORK_A2 = [
       { q: 4, text: "Choose the correct option to complete the negative statement: \"We __________ stay in a luxury hotel because we want to save money for excursions.\"", options: [["A", "aren't going to"], ["B", "don't going to"], ["C", "isn't going to"], ["D", "not going to"]], answer: "A" },
       { q: 5, text: "Choose the option that correctly completes the sentence: \"My manager __________ an important client in Frankfurt __________.\"", options: [["A", "is going to meet / next week"], ["B", "is going to meeting / next week"], ["C", "going to meet / yesterday"], ["D", "are going to meet / next week"]], answer: "A" }
     ]
+  },
+  {
+    unit: 22, level: "A2", title: "A2 Session 22 Checkpoint", subtitle: "Future Arrangements & Invitations", available: true, voiceSeconds: 30,
+    voicePrompt: "Imagine you are inviting a colleague to a social or professional event next week (e.g., a networking dinner, a conference, or a sports match). State what the event is, ask if they would like to come, describe two specific things you are going to do, and explain when and where you are going to meet. Requirements: (1) use polite invitation phrases (\"Would you like to join me...?\" or \"How about coming to...?\"), (2) use at least two future sentences with 'be going to' (am/is/are going to + base verb), and (3) include calendar/schedule details (day, time, or location). Speak for 30 seconds.",
+    questions: [
+      { q: 1, text: "Choose the grammatically correct question asking about a colleague's future weekend plan:", options: [["A", "Are you going to attend the marketing workshop on Saturday?"], ["B", "Do you going to attend the marketing workshop on Saturday?"], ["C", "Are you going attend the marketing workshop on Saturday?"], ["D", "You are going to attend the marketing workshop on Saturday?"]], answer: "A" },
+      { q: 2, text: "Select the sentence that correctly avoids copula deletion in an open future question:", options: [["A", "Where you going to stay during the conference?"], ["B", "Where are you going to stay during the conference?"], ["C", "Where do you going to stay during the conference?"], ["D", "Where are you going staying during the conference?"]], answer: "B" },
+      { q: 3, text: "Choose the most polite and natural response to decline this invitation: Colleague: \"Would you like to join us for dinner after the team meeting tonight?\"", options: [["A", "No, I don't want to come with you."], ["B", "I'm afraid I can't. I'm going to visit my grandparents tonight."], ["C", "I not going to come because I busy."], ["D", "I cannot because tonight I am eat at home."]], answer: "B" },
+      { q: 4, text: "Which phrase correctly completes the invitation to a business lunch: \"__________ to have lunch together tomorrow to discuss the new project schedule?\"", options: [["A", "Would you like"], ["B", "Do you like"], ["C", "Are you like"], ["D", "Would you liking"]], answer: "A" },
+      { q: 5, text: "Choose the correct question and short answer combination: Speaker A: \"__________ your manager __________ visit the regional branch next week?\" Speaker B: \"Yes, __________.\"", options: [["A", "Is / going to — he is"], ["B", "Does / going to — he does"], ["C", "Is / go to — he is"], ["D", "Are / going to — he is"]], answer: "A" }
+    ]
   }
 ];
 
