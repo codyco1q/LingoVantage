@@ -19,6 +19,7 @@ document.addEventListener("DOMContentLoaded", () => {
   let portalSessions = [];
   let portalRevisions = [];
   let a2Data = null;          // { sessions, units, revisions, hasTests, hasHomework }
+  let portalStudentBook = "";
   let accessLevels = ["A1"];  // levels the logged-in student may view
   let currentLevel = "A1";
 
@@ -235,8 +236,29 @@ document.addEventListener("DOMContentLoaded", () => {
     if (activeTab) refreshTabContent(activeTab.id);
   }
 
+  const A1_BOOK_DEFAULT = "https://drive.google.com/file/d/1aiTS73qcDJshYVYP8jx4IXGxghP2vGDy/view";
+  const A2_BOOK_DEFAULT = "https://drive.google.com/file/d/1k35CtU-W1U0rolUeu-8oVbKwlmVdoH2Z/view?fbclid=IwY2xjawV2BcRleHRuA2FlbQIxMABwZG9mBWJyaWQRMWxkMTlpM0dUMlU3VUtWTWVzcnRjBmFwcF9pZBAyMjIwMzkxNzg4MjAwODkyAAEfPTR3WrnkmVK2vY3Q1cWA9sX4zhOn90WALuozF19WTNZTfNszrXzYAumMLtM_aem_clZ015O_Qvw9BUiXsb0ZjQ";
+
+  function updateBookBanner() {
+    const link = document.getElementById("bookDownloadLink");
+    const title = document.getElementById("bookTitle");
+    const desc = document.getElementById("bookSubtitle");
+    if (!link) return;
+    if (isA2()) {
+      link.href = (a2Data && a2Data.studentBook) || A2_BOOK_DEFAULT;
+      link.textContent = "📥 Download A2 Student Book";
+      if (title) title.textContent = "📖 A2 Elementary Student Book (PDF)";
+      if (desc) desc.textContent = "Download your course book to complete the A2 homework pages below.";
+    } else {
+      link.href = portalStudentBook || A1_BOOK_DEFAULT;
+      link.textContent = "📥 Download A1 Student Book";
+      if (title) title.textContent = "📖 A1 Student Book — 2nd Edition (PDF)";
+      if (desc) desc.textContent = "Download your course book to complete the A1 homework pages below.";
+    }
+  }
+
   function updateTelegramBanner() {
-    const banner = document.querySelector(".telegram-banner");
+    const banner = document.getElementById("telegramBanner") || document.querySelector("#tabSessions .telegram-banner") || document.querySelector(".telegram-banner");
     if (!banner) return;
     const link = banner.querySelector("a");
     if (!link) return;
@@ -270,6 +292,7 @@ document.addEventListener("DOMContentLoaded", () => {
         portalSessions = data.sessions || [];
         portalRevisions = data.revisions || [];
         a2Data = data.a2 || null;
+        portalStudentBook = data.studentBook || "";
         if (Array.isArray(data.access) && data.access.length) accessLevels = data.access;
       } else if (res.status === 401 && !forceRefreshed) {
         // Token was rejected (expired/invalid) — force a refresh and retry once
@@ -406,6 +429,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function renderHomework() {
+    updateBookBanner();
     const wrap = document.getElementById("homeworkList");
     const data = isA2() ? ((a2Data && a2Data.units) || []) : portalSessions;
     wrap.innerHTML = data.map(s => `

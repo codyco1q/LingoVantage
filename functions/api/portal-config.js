@@ -192,12 +192,14 @@ export async function onRequestGet(context) {
       units: a2Units,         // 12 levels
       revisions: a2Revisions,
       telegramChannel: "https://t.me/+pXja5Af9U5gzYWQ0",
+      studentBook: "https://drive.google.com/file/d/1k35CtU-W1U0rolUeu-8oVbKwlmVdoH2Z/view?fbclid=IwY2xjawV2BcRleHRuA2FlbQIxMABwZG9mBWJyaWQRMWxkMTlpM0dUMlU3VUtWTWVzcnRjBmFwcF9pZBAyMjIwMzkxNzg4MjAwODkyAAEfPTR3WrnkmVK2vY3Q1cWA9sX4zhOn90WALuozF19WTNZTfNszrXzYAumMLtM_aem_clZ015O_Qvw9BUiXsb0ZjQ",
       // A2 tests live in js/tests-data.js (Units 1–4 and Units 4–8 cumulative tests).
       hasTests: true,
       hasHomework: true
     };
 
-    return new Response(JSON.stringify({ sessions, revisions, access: accessLevels, a2 }), {
+    const studentBook = "https://drive.google.com/file/d/1aiTS73qcDJshYVYP8jx4IXGxghP2vGDy/view";
+    return new Response(JSON.stringify({ sessions, revisions, access: accessLevels, studentBook, a2 }), {
       headers: { "Content-Type": "application/json" }
     });
   } catch (err) {
