@@ -90,14 +90,14 @@ export async function onRequestGet(context) {
 
     /* ============================================================
        NEXT LEVEL — A2
-       - 24 session recordings (Sessions tab)
-      - 24 session resources (Presentations · Mind Maps tabs)
-      - 12 units/levels (Homework tab)
+       - 22 session recordings (Sessions tab)
+       - 22 session resources (Presentations · Mind Maps tabs)
+       - 12 units/levels (Homework tab)
 
-      Sessions 1–22 are available; the remaining sessions are placeholders.
-      Session 14 has TWO recordings (recording + recording2).
+       Sessions 1–22 are available and fully completed.
+       Session 14 has TWO recordings (recording + recording2).
        ============================================================ */
-    const a2Sessions = Array.from({ length: 24 }, (_, i) => {
+    const a2Sessions = Array.from({ length: 22 }, (_, i) => {
       const n = i + 1;
       return { unit: n, title: "Session " + n, homeworkPage: 0, recording: "", presentation: "", mindmap: "" };
     });
@@ -184,11 +184,18 @@ export async function onRequestGet(context) {
         description: "Prepositions of Time and Place",
         video: "https://notebook.google.com/notebook/86ef7e63-0606-44ac-b4a6-635b7e7def32/artifact/155d9b54-6042-437f-acde-1ebfcb6de702?utm_source=nlm_web_share&utm_medium=google_oo&utm_campaign=art_share_1&utm_content=&utm_smc=nlm_web_share_google_oo_art_share_1_",
         presentation: "https://notebook.google.com/notebook/86ef7e63-0606-44ac-b4a6-635b7e7def32/artifact/fe96f3de-12a9-4fef-a80a-4d6d71e29ace?utm_source=nlm_web_share&utm_medium=google_oo&utm_campaign=art_share_1&utm_content=&utm_smc=nlm_web_share_google_oo_art_share_1_"
+      },
+      {
+        unit: 2,
+        title: "Session 23 — Master Revision",
+        description: "Comprehensive A2 Level Review",
+        video: "https://t.me/c/4299575479/26",
+        presentation: "https://notebooklm.link.google/FX2s1aTcLR6g"
       }
     ];
 
     const a2 = {
-      sessions: a2Sessions,   // 24 sessions
+      sessions: a2Sessions,   // 22 sessions
       units: a2Units,         // 12 levels
       revisions: a2Revisions,
       telegramChannel: "https://t.me/+pXja5Af9U5gzYWQ0",

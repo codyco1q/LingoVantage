@@ -279,9 +279,10 @@ button only controls which levels they can open once logged in.
 > ```
 
 ### What the A2 level contains
-- **Sessions tab:** **24 session recordings**.
-- **Presentations / Mind Maps / Homework tabs:** **14 units (levels)**.
-- **Revisions:** placeholder revision sessions.
+- **Sessions tab:** **22 session recordings** (all complete).
+- **Presentations / Mind Maps tabs:** **22 sessions** (all complete).
+- **Homework pages tab:** **12 units (levels)**.
+- **Revisions tab:** **2 revision sessions** (including Session 23 Master Revision with video & presentation).
 
 The A2 links are currently **placeholders** (empty), so each item shows
 **"Coming soon"** until you fill them in. All A2 content lives in
